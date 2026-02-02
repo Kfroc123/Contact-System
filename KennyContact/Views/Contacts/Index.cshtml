@@ -1,0 +1,117 @@
+﻿@using KennyContact.Models.DTOs
+
+
+    @{
+    ViewData["Title"] = "Contact List";
+     }
+
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@model BaseResponse<IEnumerable<KennyContact.Models.DTOs.Contacts.ContactDTO>>
+
+<p>
+    <a asp-action="Create" class="btn btn-warning">Add New Contact</a>
+</p>
+<!-- Search and Filter Section -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form asp-action="Index" method="get" asp-controller="Contacts">
+                    <div class="row g-2">
+                        <div class="col-md-5">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                                <input type="search" 
+                                       class="form-control" 
+                                       name="searchString" 
+                                       placeholder="Search items..." 
+                                       value="@ViewBag.CurrentSearch"
+                                       aria-label="Search"/>
+                            </div>
+                        </div>
+                        
+                        @* <div class="col-md-3">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white">
+                                    <i class="bi bi-funnel-fill"></i>
+                                </span>
+
+
+                                <select class="form-select" name="BrandEnum" asp-items="@Html.GetEnumSelectList(typeof(BrandEnum))" required>
+                                    </select>
+                               
+                            </div>
+                        </div> *@
+                        
+                        <div class="col-md-4">
+                            <button type="submit" class="btn btn-dark me-2">
+                                <i class="bi bi-check-circle"></i> Apply
+                            </button>
+                            <a asp-action="Index" asp-controller="Contact" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-counterclockwise"></i> Reset
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@* <div class="col-md-6" style="margin-bottom : 10px">
+    <form asp-action="Index" asp-controller="Contacts" method="post" class="d-flex">
+        <input type="search" name="searchString" placeholder="Search" class="form-control" aria-label="Hero search" style="margin-right : 10px" />
+        <button type="submit" class="btn btn-warning" aria-label="Search">Search</button> 
+        <div class="col-md-6 m-2">
+            <a asp-action="Index" class="btn btn-warning btn">Back To List</a>
+        </div>
+    </form>
+    
+</div> *@
+@if(Model.Data == null)
+{
+    <div class="alert alert-info" role="alert">
+        No contacts found. Click the "+" button to add a new contacts.
+    </div>
+}
+else
+{
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Notes</th>
+            <th>DateCreateed</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        @foreach (var contact in Model.Data)
+        {
+            <tr>
+                <td>@contact.Name</td>
+                <td>@contact.Email</td>
+                <td>@contact.Phone</td>
+                <td>@contact.Address</td>
+                <td>@contact.Notes</td>
+                <td>@contact.DateCreated</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@contact.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Details" asp-route-id="@contact.Id" class="btn btn-warning btn-sm">Details</a>
+                    <a asp-action="Delete" asp-route-id="@contact.Id" class="btn btn-warning btn-sm">Delete</a>
+                </td>
+            </tr>
+}
+</tbody>
+</table>
+}
+

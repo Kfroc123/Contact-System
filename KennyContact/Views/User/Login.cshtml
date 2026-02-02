@@ -1,0 +1,51 @@
+﻿@model KennyContact.Models.DTOs.Users.LoginRequestModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <h3 class="text-center mb-4">Login</h3>
+
+            @if (ViewBag.Alert != null)
+            {
+                <div class="alert alert-@ViewBag.AlertType">
+                    @ViewBag.Message
+                </div>
+            }
+
+            <form asp-action="Login" asp-controller="User" method="post">
+                <div class="form-group mb-3">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Password"></label>
+                    <input asp-for="Password" type="password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </div>
+            </form>
+
+            <div class="text-center mt-3">
+                <p>
+                    Don't have an account?
+                    <a asp-action="Create" asp-controller="User">Create Account</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

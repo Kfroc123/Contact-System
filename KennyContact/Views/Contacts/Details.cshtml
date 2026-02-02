@@ -1,0 +1,34 @@
+﻿@using KennyContact.Models.DTOs
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    ViewData["Title"] = "Contact Details";
+}
+@model BaseResponse<KennyContact.Models.DTOs.Contacts.ContactDTO>
+
+<h2>@Model.Data.Name</h2>
+<p><b>Created:</b> @Model.Data.DateCreated.ToString("g")</p>
+
+<div class="card p-3">
+    <p>@Model.Data.Email</p>
+</div>
+
+<div class="card p-3">
+    <p>@Model.Data.Phone</p>
+</div>
+
+<div class="card p-3">
+    <p>@Model.Data.Address</p>
+</div>
+
+<div class="card p-3">
+    <p>@Model.Data.Notes</p>
+</div>
+
+
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Data.Id" class="btn btn-warning">Edit</a>
+    <a asp-action="Index" class="btn btn-warning">Back</a>
+</p>
