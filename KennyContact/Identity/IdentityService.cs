@@ -38,7 +38,7 @@ namespace KennyContact.Identity
             }*/
             StringBuilder result = new StringBuilder(size);
             foreach (byte b in data)
-            {
+            { 
                 result.Append(chars[b % (chars.Length)]);
             }
             return result.ToString();
