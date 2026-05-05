@@ -4,6 +4,7 @@ using KennyContact.Interface.Service;
 using KennyContact.Models;
 using KennyContact.Models.DTOs;
 using KennyContact.Models.DTOs.Contacts;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -16,6 +17,7 @@ using System.Threading.Tasks;
 
 namespace KennyContact.Controllers
 {
+    [Authorize]
     public class ContactsController : Controller
     {
         private readonly IContactService _contactServices;
@@ -26,17 +28,18 @@ namespace KennyContact.Controllers
         }
 
  
-        public async Task<IActionResult> Index(string searchString)
+        public async Task<IActionResult> Index(string? searchString)
         {
           
             var allContact = await _contactServices.GetAllContactAsync();
-            if (!String.IsNullOrEmpty(searchString))
+            var contacts = allContact.Data ?? Enumerable.Empty<ContactDTO>();
+            if (!String.IsNullOrWhiteSpace(searchString))
             {
-                allContact.Data = allContact.Data.Where(n => n.Name.Contains(searchString, StringComparison.OrdinalIgnoreCase))
+                allContact.Data = contacts.Where(n => n.Name?.Contains(searchString, StringComparison.OrdinalIgnoreCase) == true)
                    .ToList();
                 return View(allContact);
             }
-            if (allContact == null)
+            if (!contacts.Any())
             {
                 ViewBag.Message = "No data found";
             }
@@ -57,7 +60,12 @@ namespace KennyContact.Controllers
             }
            
           
-            await _contactServices.AddContact(model);
+            var response = await _contactServices.AddContact(model);
+            if (!response.Status)
+            {
+                ModelState.AddModelError(string.Empty, response.Message ?? "Unable to create contact");
+                return View(model);
+            }
 
 
             return RedirectToAction(nameof(Index));
@@ -88,7 +96,8 @@ namespace KennyContact.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, UpdateContactRequestModel model)
         {
-            await _contactServices.UpdateContact(id, model);
+            var contact = await _contactServices.UpdateContact(id, model);
+            if (contact is null) return NotFound();
 
             return RedirectToAction("Index");
         }
@@ -112,7 +121,7 @@ namespace KennyContact.Controllers
         public async Task<IActionResult> Details(int id)
         {
             var department = await _contactServices.GetContactById(id);
-            if (department == null)
+            if (!department.Status)
             {
                 throw new Exception("Request not found!");
             }

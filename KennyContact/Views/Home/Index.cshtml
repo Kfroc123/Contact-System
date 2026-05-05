@@ -1,11 +1,40 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="home-grid">
+    <section class="surface-panel home-panel">
+        <p class="eyebrow">Kenny Contact</p>
+        <h1 class="page-title">Your contact desk</h1>
+        <p class="page-subtitle">A clean place to keep names, numbers, emails, addresses, and the notes that make them useful.</p>
+
+        <div class="form-actions justify-content-start">
+            <a asp-controller="Contacts" asp-action="Index" class="btn btn-primary">
+                <i class="bi bi-person-lines-fill"></i>
+                Open contacts
+            </a>
+            <a asp-controller="Contacts" asp-action="Create" class="btn btn-ghost">
+                <i class="bi bi-plus-lg"></i>
+                Add contact
+            </a>
+        </div>
+    </section>
+
+    <aside class="surface-panel home-panel">
+        <p class="eyebrow">Quick view</p>
+        <div class="metric-strip">
+            <div class="metric">
+                <strong>Fast</strong>
+                <span>Search</span>
+            </div>
+            <div class="metric">
+                <strong>Clear</strong>
+                <span>Details</span>
+            </div>
+            <div class="metric">
+                <strong>Simple</strong>
+                <span>Updates</span>
+            </div>
+        </div>
+    </aside>
 </div>
-<form action="/" method="post">
-    <button type="submit" class=""></button>
-</form>

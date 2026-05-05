@@ -1,63 +1,60 @@
-﻿@model KennyContact.Models.DTOs.Users.CreateUserRequestModel
+@model KennyContact.Models.DTOs.Users.CreateUserRequestModel
 
 @{
     ViewData["Title"] = "Create Account";
 }
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
+<div class="auth-wrap">
+    <section class="surface-panel auth-panel">
+        <p class="eyebrow">Get started</p>
+        <h1 class="auth-title">Create account</h1>
+        <p class="auth-copy">Set up your contact workspace with an email, username, and password.</p>
 
-            <h3 class="text-center mb-4">Create Account</h3>
+        @if (ViewBag.Alert != null)
+        {
+            <div class="alert alert-@ViewBag.AlertType">
+                @(ViewBag.Message ?? "We could not create that account. Please check the details and try again.")
+            </div>
+        }
 
-            @if (ViewBag.Alert != null)
-            {
-                <div class="alert alert-@ViewBag.AlertType">
-                    @ViewBag.Alert
-                </div>
-            }
+        <form asp-action="Create" asp-controller="User" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <form asp-action="Create" asp-controller="User" method="post">
-
-                <div class="form-group mb-3">
-                    <label asp-for="Email"></label>
-                    <input asp-for="Email" class="form-control" />
-                    <span asp-validation-for="Email" class="text-danger"></span>
-                </div>
-
-                <div class="form-group mb-3">
-                    <label asp-for="UserName"></label>
-                    <input asp-for="UserName" class="form-control" />
-                    <span asp-validation-for="UserName" class="text-danger"></span>
-                </div>
-
-                <div class="form-group mb-3">
-                    <label>Password</label>
-                    <input asp-for="PasswordHash" type="password" class="form-control" />
-                    <span asp-validation-for="PasswordHash" class="text-danger"></span>
-                </div>
-
-                <div class="form-group mb-3">
-                    <label>Confirm Password</label>
-                    <input asp-for="ConfirmPassword" type="password" class="form-control" />
-                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-                </div>
-
-                <div class="d-grid gap-2">
-                    <button type="submit" class="btn btn-primary w-100">Create Account</button>
-                </div>
-
-            </form>
-
-            <div class="text-center mt-3">
-                <p>
-                    Already have an account?
-                    <a asp-action="Login" asp-controller="User">Login</a>
-                </p>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" type="email" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
             </div>
 
+            <div class="mb-3">
+                <label asp-for="UserName" class="form-label"></label>
+                <input asp-for="UserName" class="form-control" autocomplete="username" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PasswordHash" class="form-label">Password</label>
+                <input asp-for="PasswordHash" type="password" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="PasswordHash" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ConfirmPassword" class="form-label">Confirm password</label>
+                <input asp-for="ConfirmPassword" type="password" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-person-plus"></i>
+                Create account
+            </button>
+        </form>
+
+        <div class="text-center mt-3">
+            <span class="text-muted">Already have an account?</span>
+            <a asp-action="Login" asp-controller="User" class="fw-bold">Login</a>
         </div>
-    </div>
+    </section>
 </div>
 
 @section Scripts {

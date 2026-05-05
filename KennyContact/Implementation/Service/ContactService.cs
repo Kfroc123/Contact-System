@@ -32,6 +32,15 @@ namespace KennyContact.Implementation.Services
 
             var getUser = await _userRepository.Get<User>(i => i.Id == request.UserId);
 
+            if (getUser == null)
+            {
+                _logger.LogError("Create Contact Failed: user not found");
+                return new BaseResponse<bool>
+                {
+                    Message = "Unable to create contact for the current user",
+                    Status = false
+                };
+            }
 
             var newContact = new Contact
             {
@@ -102,6 +111,7 @@ namespace KennyContact.Implementation.Services
                 {
                     Message = $"No Contact found",
                     Status = false,
+                    Data = Enumerable.Empty<ContactDTO>(),
                 };
             }
             _logger.LogInformation("All Contact fetched successfully");
@@ -151,13 +161,13 @@ namespace KennyContact.Implementation.Services
                 }
             };
         }
-        public async Task<ContactDTO> GetContact(int id)
+        public async Task<ContactDTO?> GetContact(int id)
         {
             var getContact = await _contactRepository.GetContactById(id);
             if (getContact == null)
             {
                 _logger.LogError($"Contact with id {id} not found");
-
+                return null;
             }
             _logger.LogInformation("Contact fetched successfully");
             return new ContactDTO
@@ -171,13 +181,13 @@ namespace KennyContact.Implementation.Services
                 DateCreated = getContact.DateCreated,
             };
         }
-        public async Task<ContactDTO> UpdateContact(int id, UpdateContactRequestModel request)
+        public async Task<ContactDTO?> UpdateContact(int id, UpdateContactRequestModel request)
         {
             var getContact = await _contactRepository.GetContactById(id);
             if (getContact == null)
             {
                 _logger.LogError($"Contact with id {id} not found");
-
+                return null;
             }
 
             getContact.Address = request.Address;

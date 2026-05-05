@@ -1,117 +1,140 @@
-﻿@using KennyContact.Models.DTOs
-
-
-    @{
-    ViewData["Title"] = "Contact List";
-     }
-
+@using System.Linq
+@using KennyContact.Models.DTOs
+@model BaseResponse<IEnumerable<KennyContact.Models.DTOs.Contacts.ContactDTO>>
 
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Contacts";
+    var contacts = Model?.Data?.ToList() ?? new List<KennyContact.Models.DTOs.Contacts.ContactDTO>();
+    var currentSearch = Context.Request.Query["searchString"].ToString();
 }
-@model BaseResponse<IEnumerable<KennyContact.Models.DTOs.Contacts.ContactDTO>>
 
-<p>
-    <a asp-action="Create" class="btn btn-warning">Add New Contact</a>
-</p>
-<!-- Search and Filter Section -->
-<div class="row mb-4">
-    <div class="col-md-12">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <form asp-action="Index" method="get" asp-controller="Contacts">
-                    <div class="row g-2">
-                        <div class="col-md-5">
-                            <div class="input-group">
-                                <span class="input-group-text bg-white">
-                                    <i class="bi bi-search"></i>
-                                </span>
-                                <input type="search" 
-                                       class="form-control" 
-                                       name="searchString" 
-                                       placeholder="Search items..." 
-                                       value="@ViewBag.CurrentSearch"
-                                       aria-label="Search"/>
-                            </div>
-                        </div>
-                        
-                        @* <div class="col-md-3">
-                            <div class="input-group">
-                                <span class="input-group-text bg-white">
-                                    <i class="bi bi-funnel-fill"></i>
-                                </span>
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Address book</p>
+        <h1 class="page-title">Contacts</h1>
+        <p class="page-subtitle">Keep the people you reach most close, searchable, and easy to update.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i>
+        Add contact
+    </a>
+</div>
 
-
-                                <select class="form-select" name="BrandEnum" asp-items="@Html.GetEnumSelectList(typeof(BrandEnum))" required>
-                                    </select>
-                               
-                            </div>
-                        </div> *@
-                        
-                        <div class="col-md-4">
-                            <button type="submit" class="btn btn-dark me-2">
-                                <i class="bi bi-check-circle"></i> Apply
-                            </button>
-                            <a asp-action="Index" asp-controller="Contact" class="btn btn-outline-secondary">
-                                <i class="bi bi-arrow-counterclockwise"></i> Reset
-                            </a>
-                        </div>
-                    </div>
-                </form>
+<section class="surface-panel toolbar-panel" aria-label="Contact filters">
+    <form asp-action="Index" method="get" asp-controller="Contacts">
+        <div class="row g-3 align-items-center">
+            <div class="col-lg-7">
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="search"
+                           class="form-control"
+                           name="searchString"
+                           placeholder="Search contacts"
+                           value="@currentSearch"
+                           aria-label="Search contacts" />
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-funnel"></i>
+                        Apply
+                    </button>
+                    <a asp-action="Index" asp-controller="Contacts" class="btn btn-ghost">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        Reset
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
-</div>
-@* <div class="col-md-6" style="margin-bottom : 10px">
-    <form asp-action="Index" asp-controller="Contacts" method="post" class="d-flex">
-        <input type="search" name="searchString" placeholder="Search" class="form-control" aria-label="Hero search" style="margin-right : 10px" />
-        <button type="submit" class="btn btn-warning" aria-label="Search">Search</button> 
-        <div class="col-md-6 m-2">
-            <a asp-action="Index" class="btn btn-warning btn">Back To List</a>
-        </div>
     </form>
-    
-</div> *@
-@if(Model.Data == null)
+</section>
+
+@if (!contacts.Any())
 {
-    <div class="alert alert-info" role="alert">
-        No contacts found. Click the "+" button to add a new contacts.
-    </div>
+    <section class="surface-panel empty-state" aria-live="polite">
+        <i class="bi bi-person-plus"></i>
+        <h2>No contacts found</h2>
+        <p>@(string.IsNullOrWhiteSpace(currentSearch) ? "Start by adding the first person to your contact list." : "Try another search or reset the filter.")</p>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i>
+            Add contact
+        </a>
+    </section>
 }
 else
 {
+    <section class="surface-panel table-panel" aria-label="Contact list">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Phone</th>
+                        <th scope="col">Address</th>
+                        <th scope="col">Notes</th>
+                        <th scope="col">Created</th>
+                        <th scope="col" class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var contact in contacts)
+                    {
+                        var initial = string.IsNullOrWhiteSpace(contact.Name)
+                            ? "?"
+                            : contact.Name.Trim().Substring(0, 1).ToUpperInvariant();
 
-<table class="table table-bordered">
-
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Address</th>
-            <th>Notes</th>
-            <th>DateCreateed</th>
-        </tr>
-    </thead>
-    <tbody>
-
-        @foreach (var contact in Model.Data)
-        {
-            <tr>
-                <td>@contact.Name</td>
-                <td>@contact.Email</td>
-                <td>@contact.Phone</td>
-                <td>@contact.Address</td>
-                <td>@contact.Notes</td>
-                <td>@contact.DateCreated</td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@contact.Id" class="btn btn-warning btn-sm">Edit</a>
-                    <a asp-action="Details" asp-route-id="@contact.Id" class="btn btn-warning btn-sm">Details</a>
-                    <a asp-action="Delete" asp-route-id="@contact.Id" class="btn btn-warning btn-sm">Delete</a>
-                </td>
-            </tr>
+                        <tr>
+                            <td>
+                                <div class="contact-cell">
+                                    <span class="contact-avatar">@initial</span>
+                                    <span class="contact-name">@(contact.Name ?? "Unnamed contact")</span>
+                                </div>
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(contact.Email))
+                                {
+                                    <a href="mailto:@contact.Email">@contact.Email</a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No email</span>
+                                }
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(contact.Phone))
+                                {
+                                    <a href="tel:@contact.Phone">@contact.Phone</a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No phone</span>
+                                }
+                            </td>
+                            <td>@(contact.Address ?? "No address")</td>
+                            <td><span class="contact-note">@(contact.Notes ?? "No notes")</span></td>
+                            <td>@contact.DateCreated.ToString("MMM d, yyyy")</td>
+                            <td>
+                                <div class="actions">
+                                    <a asp-action="Details" asp-route-id="@contact.Id" class="btn btn-ghost btn-icon" title="Details" aria-label="View details for @(contact.Name ?? "contact")">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@contact.Id" class="btn btn-ghost btn-icon" title="Edit" aria-label="Edit @(contact.Name ?? "contact")">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@contact.Id" class="btn btn-ghost btn-icon" title="Delete" aria-label="Delete @(contact.Name ?? "contact")">
+                                        <i class="bi bi-trash3"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
 }
-</tbody>
-</table>
-}
-

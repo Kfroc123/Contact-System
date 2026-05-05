@@ -1,48 +1,68 @@
-﻿@model KennyContact.Models.DTOs.Contacts.CreateContactRequestModel
-@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-}
+@model KennyContact.Models.DTOs.Contacts.CreateContactRequestModel
 
 @{
+    Layout = "~/Views/Shared/_Layout.cshtml";
     ViewData["Title"] = "Create Contact";
 }
 
-<h2>@ViewData["Title"]</h2>
-
-<form asp-action="Create">
-    <div class="form-group">
-        <label asp-for="Name" class="control-label"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
+<div class="page-header">
+    <div>
+        <p class="eyebrow">New contact</p>
+        <h1 class="page-title">Create contact</h1>
+        <p class="page-subtitle">Add the details you need to reach this person later.</p>
     </div>
-    <input asp-for="UserId"type="hidden" value="@(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)" />
+</div>
 
-    <div class="form-group">
-        <label asp-for="Email" class="control-label"></label>
-        <input asp-for="Email" class="form-control" rows="5" >
-        <span asp-validation-for="Email" class="text-danger"></span>
-    </div>
+<section class="surface-panel form-shell">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input asp-for="UserId" type="hidden" value="@(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)" />
 
+        <div class="form-grid">
+            <div>
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" autocomplete="name" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
 
-    <div class="form-group">
-        <label asp-for="Phone" class="control-label"></label>
-        <input asp-for="Phone" class="form-control" rows="5">
-        <span asp-validation-for="Phone" class="text-danger"></span>
-    </div>
+            <div>
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" type="email" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
 
-    <div class="form-group">
-        <label asp-for="Address" class="control-label"></label>
-        <textarea asp-for="Address" class="form-control" rows="5"></textarea>
-        <span asp-validation-for="Address" class="text-danger"></span>
-    </div>
+            <div>
+                <label asp-for="Phone" class="form-label"></label>
+                <input asp-for="Phone" type="tel" class="form-control" autocomplete="tel" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
 
-    <div class="form-group">
-        <label asp-for="Notes" class="control-label"></label>
-        <textarea asp-for="Notes" class="form-control" rows="5"></textarea>
-        <span asp-validation-for="Notes" class="text-danger"></span>
-    </div>
-    
+            <div>
+                <label asp-for="Address" class="form-label"></label>
+                <input asp-for="Address" class="form-control" autocomplete="street-address" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
 
-    <button type="submit" class="btn btn-warning">Save</button>
-    <a asp-action="Index" class="btn btn-warning">Back</a>
-</form>
+            <div class="field-wide">
+                <label asp-for="Notes" class="form-label"></label>
+                <textarea asp-for="Notes" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a asp-action="Index" class="btn btn-ghost">
+                <i class="bi bi-arrow-left"></i>
+                Back
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check2"></i>
+                Save contact
+            </button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

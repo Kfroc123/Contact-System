@@ -1,43 +1,68 @@
-﻿@model KennyContact.Models.DTOs.Contacts.ContactDTO
+@model KennyContact.Models.DTOs.Contacts.ContactDTO
+
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Edit Contact";
 }
 
-<form asp-action="Edit">
-
-    <div class="mb-3">
-        <label asp-for="Name" class="form-label"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Update contact</p>
+        <h1 class="page-title">Edit @(Model.Name ?? "contact")</h1>
+        <p class="page-subtitle">Keep this contact's information accurate and easy to scan.</p>
     </div>
+</div>
 
-    <div class="form-group">
-        <label asp-for="Email"></label>
-        <input asp-for="Email" class="form-control" rows="5">
-        <span asp-validation-for="Email" class="text-danger"></span>
-    </div>
+<section class="surface-panel form-shell">
+    <form asp-action="Edit" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input asp-for="Id" type="hidden" />
 
-    <div class="form-group">
-        <label asp-for="Phone"></label>
-        <input asp-for="Phone" class="form-control" rows="5">
-        <span asp-validation-for="Phone" class="text-danger"></span>
-    </div>
+        <div class="form-grid">
+            <div>
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" autocomplete="name" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
 
+            <div>
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" type="email" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
 
-    <div class="form-group">
-        <label asp-for="Address"></label>
-        <textarea asp-for="Address" class="form-control" rows="5"></textarea>
-        <span asp-validation-for="Address" class="text-danger"></span>
-    </div>
+            <div>
+                <label asp-for="Phone" class="form-label"></label>
+                <input asp-for="Phone" type="tel" class="form-control" autocomplete="tel" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
 
+            <div>
+                <label asp-for="Address" class="form-label"></label>
+                <input asp-for="Address" class="form-control" autocomplete="street-address" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
 
-    <div class="form-group">
-        <label asp-for="Notes"></label>
-        <textarea asp-for="Notes" class="form-control" rows="5"></textarea>
-        <span asp-validation-for="Notes" class="text-danger"></span>
-    </div>
+            <div class="field-wide">
+                <label asp-for="Notes" class="form-label"></label>
+                <textarea asp-for="Notes" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+        </div>
 
+        <div class="form-actions">
+            <a asp-action="Index" class="btn btn-ghost">
+                <i class="bi bi-x-lg"></i>
+                Cancel
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check2"></i>
+                Update contact
+            </button>
+        </div>
+    </form>
+</section>
 
-    <button type="submit" class="btn btn-warning">Update</button>
-    <a asp-action="Index" class="btn btn-warning">Cancel</a>
-</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
